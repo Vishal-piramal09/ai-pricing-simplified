@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approver Interface - AI Pricing Simplified</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        .app-container {
+            max-width: 540px;
+            min-height: 720px;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Enhanced header with gradient */
+        .header {
+            background: linear-gradient(135deg, #155e75 0%, #0891b2 100%);
+            color: white;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(8, 145, 178, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 18px;
+            margin: 0 0 0 15px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+        
+        .header-id {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-top: 3px;
+            font-weight: 400;
+        }
+        
+        .back-button, .close-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            width: 28px;
+            height: 28px;
+        }
+        
+        .back-button:hover, .close-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .close-button {
+            position: absolute;
+            right: 15px;
+            font-size: 16px;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        /* Enhanced card styles */
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fafbfc;
+        }
+        
+        .card-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #155e75;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            color: #0891b2;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        /* Enhanced badge styles */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge-success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+            color: #059669;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+        
+        .badge-warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+            color: #d97706;
+            border: 1px solid rgba(217, 119, 6, 0.3);
+        }
+        
+        .badge-danger {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(185, 28, 28, 0.1) 100%);
+            color: #b91c1c;
+            border: 1px solid rgba(185, 28, 28, 0.3);
+        }
+        
+        .badge-info {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
+            color: #2563eb;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+        }
+        
+        /* Enhanced alert styles */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+        }
+        
+        .alert i {
+            margin-right: 12px;
+            font-size: 18px;
+            margin-top: 2px;
+        }
+        
+        .alert-success {
+            background: linear-gradient(to right, rgba(46, 204, 113, 0.05), rgba(46, 204, 113, 0.1));
+            border-left: 4px solid #2ecc71;
+            color: #1e5631;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(to right, rgba(243, 156, 18, 0.05), rgba(243, 156, 18, 0.1));
+            border-left: 4px solid #f39c12;
+            color: #7d5b10;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(to right, rgba(231, 76, 60, 0.05), rgba(231, 76, 60, 0.1));
+            border-left: 4px solid #e74c3c;
+            color: #7f2d26;
+        }
+        
+        .alert-info {
+            background: linear-gradient(to right, rgba(52, 152, 219, 0.05), rgba(52, 152, 219, 0.1));
+            border-left: 4px solid #3498db;
+            color: #1a5276;
+        }
+        
+        /* Enhanced form elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4b5563;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f9fafb;
+            color: #1f2937;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #0891b2;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+        }
+        
+        /* Enhanced buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .btn:hover::after {
+            opacity: 1;
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        /* Enhanced modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .modal.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            max-width: 540px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+            animation: modal-slide-in 0.3s forwards;
+        }
+        
+        @keyframes modal-slide-in {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            background: linear-gradient(to right, #f9fafb, #f3f4f6);
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #6b7280;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: #1f2937;
+        }
+        
+        .modal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            background: #f9fafb;
+        }
+        
+        /* Metrics and data display */
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        .info-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-weight: 500;
+            color: #1f2937;
+        }
+        
+        .info-value.positive {
+            color: #059669;
+        }
+        
+        .info-value.negative {
+            color: #dc2626;
+        }
+        
+        /* Progress bar styles */
+        .progress-bar {
+            height: 6px;
+            background-color: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s;
+        }
+        
+        .progress-fill.success {
+            background: linear-gradient(to right, #10b981, #059669);
+        }
+        
+        .progress-fill.warning {
+            background: linear-gradient(to right, #f59e0b, #d97706);
+        }
+        
+        .progress-fill.danger {
+            background: linear-gradient(to right, #ef4444, #dc2626);
+        }
+        
+        .progress-fill.info {
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+        }
+        
+        /* Enhanced data table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .data-table th {
+            background: linear-gradient(to bottom, #f9fafb, #f3f4f6);
+            text-align: left;
+            padding: 12px;
+            font-weight: 600;
+            color: #4b5563;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #1f2937;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f3f4f6;
+        }
+        
+        /* Analysis panel */
+        .analysis-panel {
+            background: linear-gradient(to right, rgba(8, 145, 178, 0.05), rgba(8, 145, 178, 0.1));
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 3px solid #0891b2;
+        }
+        
+        .analysis-title {
+            font-weight: 600;
+            color: #155e75;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .analysis-title i {
+            margin-right: 8px;
+            color: #0891b2;
+        }
+        
+        /* Clickable card effect */
+        .clickable-card {
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .clickable-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 15px;
+            width: 24px;
+            height: 24px;
+            background: rgba(8, 145, 178, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0891b2;
+            font-size: 12px;
+            transition: all 0.3s;
+            opacity: 0.7;
+        }
+        
+        .clickable-card:hover::after {
+            background: rgba(8, 145, 178, 0.2);
+            transform: scale(1.1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <button class="back-button"><i class="fas fa-arrow-left"></i></button>
+            <div>
+                <h1>Deviation Approval</h1>
+                <div class="header-id">HLSA001243641 | RM: Amit Kumar</div>
+            </div>
+            <button class="close-button"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Status Banner -->
+            <div style="display: flex; justify-content: space-between; align-items: center; background: #f9fafb; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e5e7eb;">
+                <div>
+                    <h2 style="margin: 0; font-size: 16px; font-weight: 600; color: #1f2937;">Loan Modification Request</h2>
+                    <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">Submitted: 11 Feb 2026, 09:45 AM</div>
+                </div>
+                <div>
+                    <span id="status-badge" class="badge badge-warning">Pending Approval</span>
+                </div>
+            </div>
+            
+            <!-- Auto-Decision Guidance - Initially hidden -->
+            <div id="auto-decision-details" style="margin-bottom: 20px; display: none;">
+                <!-- Will be populated by JS -->
+            </div>
+            
+            <!-- Case Details Card -->
+            <div class="card" id="case-details">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-user"></i>
+                        Customer Profile
+                    </h2>
+                    <span class="badge badge-info">Premium Customer</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <div class="info-item">
+                            <div class="info-label">Customer</div>
+                            <div class="info-value">Rajendra Sharma</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">CIBIL Score</div>
+                            <div class="info-value positive">780 <span style="font-size: 12px; color: #6b7280; font-weight: normal;">(Excellent)</span></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Customer Since</div>
+                            <div class="info-value">2021 <span style="font-size: 12px; color: #6b7280; font-weight: normal;">(5 years)</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-item">
+                            <div class="info-label">Previous Loans</div>
+                            <div class="info-value">2</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Repayment History</div>
+                            <div class="info-value positive">Excellent</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Loan Amount</div>
+                            <div class="info-value">₹7,50,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Risk Analysis Card - Interactive -->
+            <div class="card clickable-card" id="risk-analysis-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        AI Risk & Impact Analysis
+                    </h2>
+                    <span style="font-size: 12px; color: #6b7280;">Click to view details</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <div class="info-item">
+                            <div class="info-label">Risk Level</div>
+                            <div>
+                                <span id="risk-indicator" class="badge badge-warning">Medium</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Profitability Impact</div>
+                            <div>
+                                <span id="profitability-indicator" class="badge badge-warning">Moderate Impact</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Portfolio Health</div>
+                            <div>
+                                <span class="badge badge-warning">Caution</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Key metrics comparison -->
+                    <div style="background: #f9fafb; border-radius: 8px; padding: 15px; margin-top: 15px;">
+                        <div style="font-weight: 600; font-size: 14px; color: #1f2937; margin-bottom: 12px;">Parameter Comparison</div>
+                        <table class="data-table">
+                            <tr>
+                                <th style="width: 35%;">Parameter</th>
+                                <th style="width: 20%;">Original</th>
+                                <th style="width: 25%;">Modified</th>
+                                <th style="width: 20%;">Change</th>
+                            </tr>
+                            <tr>
+                                <td>Rate of Interest</td>
+                                <td>12.25%</td>
+                                <td style="font-weight: 500; color: #155e75;">11.50%</td>
+                                <td style="color: #dc2626;">-0.75%</td>
+                            </tr>
+                            <tr>
+                                <td>Processing Fee</td>
+                                <td>₹8,000</td>
+                                <td style="font-weight: 500; color: #155e75;">₹7,200</td>
+                                <td style="color: #dc2626;">-10.0%</td>
+                            </tr>
+                            <tr>
+                                <td>Login Fee</td>
+                                <td>₹8,000</td>
+                                <td style="font-weight: 500; color: #155e75;">₹7,500</td>
+                                <td style="color: #dc2626;">-6.25%</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Deviation Details Card -->
+            <div class="card" id="deviation-details">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-comment-alt"></i>
+                        Deviation Justification
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div style="background: #f9fafb; border-radius: 8px; padding: 15px; margin-bottom: 20px; border: 1px solid #e5e7eb; color: #1f2937; line-height: 1.6; font-size: 14px;">
+                        <p style="margin: 0;">"Customer has a strong credit profile (CIBIL 780) with excellent repayment history. ROI reduction to 11.5% is justified due to competitor offers (HDFC at 11.25%) and customer's loyalty status. Fee adjustments aligned with customer's repeat business status and higher loan amount. This proposal maintains positive profitability while securing business against competitive pressure."</p>
+                    </div>
+                    
+                    <!-- RM Pattern Analysis - Enhanced context -->
+                    <div class="analysis-panel">
+                        <div class="analysis-title">
+                            <i class="fas fa-user-tie"></i>
+                            RM Pattern Analysis
+                        </div>
+                        <div class="info-row">
+                            <div class="info-item">
+                                <div class="info-label">Deviation Rate:</div>
+                                <div class="info-value negative">84%</div>
+                                <div style="font-size: 11px; color: #6b7280;">(62% team avg)</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Avg ROI Reduction:</div>
+                                <div class="info-value negative">0.85%</div>
+                                <div style="font-size: 11px; color: #6b7280;">(0.65% team avg)</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Portfolio Yield:</div>
+                                <div class="info-value negative">-5.2%</div>
+                                <div style="font-size: 11px; color: #6b7280;">(vs. target)</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- View Historical Patterns -->
+                    <button id="view-history-btn" class="btn btn-primary" style="width: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-history" style="margin-right: 10px;"></i>
+                        View Similar Case History
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Approver actions section -->
+            <div class="card" id="approval-actions">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-check-circle"></i>
+                        Approval Actions
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <!-- Auto-decision action buttons - Will be shown/hidden by JS -->
+                    <button id="auto-decision-btn" class="btn btn-success" style="width: 100%; margin-bottom: 12px; display: none; justify-content: center; align-items: center;">
+                        <i class="fas fa-bolt" style="margin-right: 10px;"></i>
+                        Apply Auto-Approval
+                    </button>
+                    
+                    <button id="override-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 20px; display: none; justify-content: center; align-items: center;">
+                        <i class="fas fa-user-shield" style="margin-right: 10px;"></i>
+                        Override Auto-Decision
+                    </button>
+                    
+                    <!-- Manual approval action buttons -->
+                    <div style="display: flex; gap: 12px;">
+                        <button id="approve-btn" class="btn btn-success" style="flex: 1; display: flex; justify-content: center; align-items: center;">
+                            <i class="fas fa-check" style="margin-right: 8px;"></i>
+                            Approve
+                        </button>
+                        
+                        <button id="reject-btn" class="btn btn-danger" style="flex: 1; display: flex; justify-content: center; align-items: center;">
+                            <i class="fas fa-times" style="margin-right: 8px;"></i>
+                            Reject
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for Risk Analysis -->
+    <div id="risk-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Detailed Risk & Impact Analysis</h2>
+                <button id="risk-modal-close" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Risk Breakdown -->
+                <h3 style="margin-top: 0; font-size: 16px; font-weight: 600; color: #155e75; display: flex; align-items: center;">
+                    <i class="fas fa-shield-alt" style="margin-right: 8px; color: #0891b2;"></i>
+                    Risk Assessment
+                </h3>
+                <div style="background: #f9fafb; border-radius: 10px; padding: 20px; margin-bottom: 25px; border: 1px solid #e5e7eb;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div style="font-weight: 600; color: #1f2937;">Overall Risk Rating</div>
+                        <div>
+                            <span class="badge badge-warning" style="font-size: 14px; padding: 6px 12px;">MEDIUM</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <div style="margin-bottom: 8px; display: flex; justify-content: space-between;">
+                            <div style="font-size: 14px; color: #4b5563;">Credit Risk</div>
+                            <div style="font-size: 14px; color: #059669; font-weight: 600;">LOW</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill success" style="width: 25%;"></div>
+                        </div>
