@@ -1,0 +1,22 @@
+# netlify.toml - Configuration for Netlify deployment
+
+[build]
+  # Directory to publish (the root of your site)
+  publish = "."
+  
+  # Default build command (leave empty for static site)
+  command = ""
+
+# Redirect rules to make sure routes work properly
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers to ensure proper content security
+[[headers]]
+  for = "/*"
+    [headers.values]
+    Access-Control-Allow-Origin = "*"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
